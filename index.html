@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smarter Complaint Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"
+        type="application/javascript"></script>
+</head>
+
+<body>
+
+    <!-- Landing / Login Section -->
+    <section id="landing-section" class="landing-container">
+        <div class="landing-content">
+            <div class="landing-header">
+                <h1>Welcome to Smart Complaint Portal</h1>
+                <p>Select your role to continue</p>
+            </div>
+
+            <div class="role-cards">
+                <!-- Student Card -->
+                <div class="role-card" onclick="enterStudentMode()">
+                    <div class="icon-circle">🎓</div>
+                    <h2>Student</h2>
+                    <p>Submit anonymous complaints effortlessly.</p>
+                    <span class="btn-text">Enter Portal &rarr;</span>
+                </div>
+
+                <!-- Authority Card -->
+                <div class="role-card authority" onclick="enterAuthorityMode()">
+                    <div class="icon-circle">🛡️</div>
+                    <h2>Authority</h2>
+                    <p>Authorized access for verification.</p>
+                    <span class="btn-text">Connect Wallet &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Application (Hidden by Default) -->
+    <div id="app-container" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="container header-content">
+                <div class="logo-section">
+                    <h1>Smart College Complaint Portal</h1>
+                    <p>Raise complaints anonymously using blockchain</p>
+                </div>
+
+                <div class="view-toggle" id="viewToggleControl">
+                    <button id="btnStudentView" class="btn btn-sm btn-active">Student View</button>
+                    <button id="btnAuthorityView" class="btn btn-sm btn-ghost">Authority View</button>
+                </div>
+
+                <button id="connectWalletBtn" class="btn btn-outline" style="display: none;">Connect Wallet</button>
+                <!-- Hidden by default, shown for Admin -->
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- Student View Container -->
+            <div id="studentView">
+                <!-- Hero / Intro -->
+                <section class="hero">
+                    <h2>Anonymous. Transparent. Secure.</h2>
+                    <p>Your voice matters. Submit your grievances without fear, backed by the immutability of the
+                        Sepolia
+                        Test
+                        Network.</p>
+                </section>
+
+                <!-- Complaint Form -->
+                <section class="form-section card">
+                    <div class="section-header">
+                        <h3>Raise a Complaint</h3>
+                        <p class="subtitle">No personal details are collected. Complaints are anonymous.</p>
+                    </div>
+
+                    <form id="complaintForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="department">Department</label>
+                                <select id="department" required>
+                                    <option value="" disabled selected>Select Department</option>
+                                    <option value="CSE">CSE</option>
+                                    <option value="AIML">AIML</option>
+                                    <option value="ECE">ECE</option>
+                                    <option value="EEE">EEE</option>
+                                    <option value="MECH">Mechanical</option>
+                                    <option value="CIVIL">Civil</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" required>
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option value="Infrastructure">Infrastructure</option>
+                                    <option value="Faculty">Faculty Related</option>
+                                    <option value="Hostel">Hostel Facilities</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Exams">Exams</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" placeholder="Describe the issue in detail..."
+                                required></textarea>
+                        </div>
+
+                        <!-- NEW: Title Field Added to match server schema -->
+                        <input type="hidden" id="complaintTitle" value="Grievance">
+
+                        <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                    </form>
+
+                    <div id="successMessage" class="hidden" style="margin-top:20px; text-align:center; color: #4ade80;">
+                        <h3>Complaint Submitted Successfully!</h3>
+                    </div>
+                </section>
+
+                <!-- Dashboard -->
+                <section class="dashboard-section">
+                    <h3>Recent Complaints</h3>
+                    <div id="complaintList" class="complaint-grid">
+                        <!-- Data Loads Here -->
+                        <div style="color: #94a3b8;">Loading complaints...</div>
+                    </div>
+                </section>
+            </div><!-- End Student View -->
+
+            <!-- Authority View Container -->
+            <div id="authorityView" class="hidden">
+                <section class="hero">
+                    <h2>College Authority Dashboard</h2>
+
+                    <div class="auth-warning">
+                        <span class="lock-icon">🔒</span> Accessible only to authorized college wallet
+                    </div>
+                    <div class="auth-explanation">
+                        <p>Complaints are verified offline by college authorities.</p>
+                        <p>Status updates are recorded on blockchain for transparency.</p>
+                        <p>Once resolved, the status is permanently visible to everyone.</p>
+                    </div>
+
+                    <div class="filter-controls">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="hideResolvedCheck" checked>
+                            <span class="checkmark"></span>
+                            Hide Resolved Complaints
+                        </label>
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <div class="complaint-grid" id="adminComplaintList">
+                        <!-- Data Loads Here -->
+                        <div style="color: #94a3b8;">Loading Admin Dashboard...</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>Anonymous • Transparent • Blockchain Powered (Sepolia Test Network)</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
